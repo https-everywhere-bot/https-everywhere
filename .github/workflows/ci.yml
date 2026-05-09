@@ -1,0 +1,28 @@
+name: CI
+"on":
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - TEST: eslint
+          - TEST: firefox
+            FIREFOX: firefox-dev
+          - TEST: firefox
+            FIREFOX: firefox-latest
+          - TEST: firefox
+            FIREFOX: firefox-esr-latest
+          - TEST: chromium
+          - TEST: rules
+          - TEST: fetch
+          - TEST: preloaded
+    env:
+      TEST: ${{ matrix.TEST }}
+      FIREFOX: ${{ matrix.FIREFOX }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: test/travis.sh
